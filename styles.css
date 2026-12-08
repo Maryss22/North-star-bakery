@@ -75,3 +75,24 @@ input, select, textarea {
   .hero, .panel { padding: 1.75rem; }
   .hero { align-items: center; }
 }
+
+.favorites { margin-bottom: 1.5rem; }
+.favorites p { margin-bottom: .5rem; }
+.favorite-button {
+  margin-top: .75rem;
+  padding: .6rem .85rem;
+  border: 1px solid var(--rust);
+  border-radius: .3rem;
+  background: var(--cream);
+  color: var(--rust);
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+.favorite-button[aria-pressed="true"] {
+  background: var(--rust);
+  color: var(--cream);
+}
+.field-error { margin: .25rem 0 .5rem; color: var(--rust); font-weight: bold; }
+[aria-invalid="true"] { border: 2px solid var(--rust); }
+#request-status:not(:empty) { margin-top: 1rem; font-weight: bold; }

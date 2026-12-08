@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact | North Star Bakery</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="bakery.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to main content</a>
@@ -26,31 +27,38 @@
         <h2>Make a request</h2>
         <p>For a preorder, include the item, quantity, and preferred pickup date.
            This class demo checks the form fields without sending the request.</p>
-        <form action="contact.html#demo">
+        <div id="favorites-request"></div>
+        <form id="request-form" action="contact.html#demo">
           <fieldset>
             <legend>Contact information</legend>
             <label for="name">Name (required)</label>
-            <input id="name" autocomplete="name" required maxlength="100">
+            <input id="name" aria-describedby="name-error" autocomplete="name" required maxlength="100">
+            <p id="name-error" class="field-error" hidden></p>
             <label for="email">Email (required)</label>
-            <input id="email" type="email" autocomplete="email" required>
+            <input id="email" aria-describedby="email-error" type="email" autocomplete="email" required>
+            <p id="email-error" class="field-error" hidden></p>
           </fieldset>
           <fieldset>
             <legend>Request details</legend>
             <label for="kind">Request type (required)</label>
-            <select id="kind" required>
+            <select id="kind" aria-describedby="kind-error" required>
               <option value="">Choose a request type</option>
               <option value="preorder">Preorder</option>
               <option value="question">General question</option>
             </select>
+            <p id="kind-error" class="field-error" hidden></p>
             <label for="pickup">Pickup date (for preorders)</label>
-            <input id="pickup" type="date">
+            <input id="pickup" aria-describedby="pickup-error" type="date">
+            <p id="pickup-error" class="field-error" hidden></p>
             <label for="details">Item details or question (required)</label>
-            <textarea id="details" rows="4" required maxlength="500"></textarea>
+            <textarea id="details" aria-describedby="details-error" rows="4" required maxlength="500"></textarea>
+            <p id="details-error" class="field-error" hidden></p>
             <label for="allergies">Allergy notes (optional)</label>
             <textarea id="allergies" rows="2" maxlength="250"></textarea>
           </fieldset>
           <button class="button" type="submit">Check request</button>
         </form>
+        <p id="request-status" role="status"></p>
         <p id="demo">Practice form only. Requests are not sent.</p>
       </section>
       <section class="panel">

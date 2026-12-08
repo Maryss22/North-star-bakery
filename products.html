@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Products | North Star Bakery</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="bakery.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to main content</a>
@@ -22,6 +23,13 @@
   <main id="main">
     <h1>Breads, pastries, and cakes</h1>
     <p>Browse our menu and send a preorder request for pickup.</p>
+    <section class="panel favorites" id="favorites" hidden>
+      <h2>Saved favorites</h2>
+      <p id="favorites-count" role="status"></p>
+      <ul id="favorites-list" hidden></ul>
+      <p id="favorites-note" role="status" hidden></p>
+      <a href="contact.html#favorites-request" id="favorites-request" hidden>Start a preorder with your favorites</a>
+    </section>
     <div class="split">
       <section class="panel">
         <h2>Signature Loaf</h2>
@@ -30,22 +38,26 @@
                alt="Round, flour-dusted loaf resting on a striped cloth">
           <figcaption>Signature Loaf, our house bread for toast or sandwiches.</figcaption>
         </figure>
+        <button class="favorite-button" type="button" data-favorite="loaf" aria-pressed="false" hidden>Favorite Signature Loaf</button>
       </section>
       <section class="panel">
         <h2>More breads · $5–$10</h2>
         <img src="bakery-bread_c.png" width="320"
              alt="Crusty loaves lined up in the bakery display">
         <p>Pick up a country loaf for dinner or a soft sandwich loaf for lunch.</p>
+        <button class="favorite-button" type="button" data-favorite="bread" aria-pressed="false" hidden>Favorite More breads</button>
       </section>
     </div>
     <div class="split">
       <section class="panel">
         <h2>Pastries · $3–$6</h2>
         <p>Choose a butter croissant or a cinnamon roll for a morning treat.</p>
+        <button class="favorite-button" type="button" data-favorite="pastry" aria-pressed="false" hidden>Favorite Pastries</button>
       </section>
       <section class="panel">
         <h2>Cakes · $28–$55</h2>
         <p>Ask about vanilla or chocolate layer cakes for birthdays.</p>
+        <button class="favorite-button" type="button" data-favorite="cake" aria-pressed="false" hidden>Favorite Cakes</button>
       </section>
     </div>
     <p><a class="button" href="contact.html#request">Request a preorder</a></p>
